@@ -17,7 +17,7 @@ export default function FAQAccordion({ items }) {
                 aria-expanded={open}
                 className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-soft/50"
               >
-                <span className="font-serif text-base text-primary sm:text-lg">{item.q}</span>
+                <span className="font-display font-semibold text-base text-primary sm:text-lg">{item.q}</span>
                 <span
                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-full bg-soft text-secondary transition-transform duration-300 ${
                     open ? 'rotate-45' : ''

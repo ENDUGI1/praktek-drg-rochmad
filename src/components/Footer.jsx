@@ -18,7 +18,7 @@ export default function Footer() {
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="font-serif text-xl text-white">Praktek drg. Rochmad K.</span>
+            <span className="font-display font-semibold text-xl text-white">Praktek drg. Rochmad K.</span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
             {INFO.tagline}. Pelayanan kesehatan gigi yang berkualitas dalam suasana
@@ -28,7 +28,7 @@ export default function Footer() {
 
         {/* Navigasi */}
         <div>
-          <h3 className="font-serif text-lg text-white">Navigasi</h3>
+          <h3 className="font-display font-semibold text-lg text-white">Navigasi</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               { to: '/', label: 'Beranda' },
@@ -47,7 +47,7 @@ export default function Footer() {
 
         {/* Kontak */}
         <div>
-          <h3 className="font-serif text-lg text-white">Kontak & Lokasi</h3>
+          <h3 className="font-display font-semibold text-lg text-white">Kontak & Lokasi</h3>
           <ul className="mt-4 space-y-3 text-sm text-white/75">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />

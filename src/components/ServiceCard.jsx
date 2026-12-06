@@ -40,7 +40,7 @@ export default function ServiceCard({ service, detailed = false }) {
         <Icon className="h-6 w-6" strokeWidth={1.8} />
       </span>
 
-      <h3 className="text-xl text-primary">{service.name}</h3>
+      <h3 className="text-lg text-primary">{service.name}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
         {detailed ? service.descLong : service.desc}
       </p>
@@ -51,7 +51,7 @@ export default function ServiceCard({ service, detailed = false }) {
         <div className="mt-5 border-t border-primary/10 pt-4">
           <Link
             to={`/reservasi?layanan=${encodeURIComponent(service.name)}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-soft px-3.5 py-2 text-xs font-bold text-primary transition-colors hover:bg-accent hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-soft px-3.5 py-2 text-xs font-semibold text-primary transition-colors hover:bg-accent hover:text-primary"
           >
             Buat Janji untuk Layanan Ini
             <ArrowRight className="h-3.5 w-3.5" />

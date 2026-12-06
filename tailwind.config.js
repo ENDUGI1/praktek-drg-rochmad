@@ -15,13 +15,13 @@ export default {
         whatsapp: 'rgb(var(--color-whatsapp) / <alpha-value>)',
       },
       fontFamily: {
-        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 4px 20px -8px rgba(27, 79, 114, 0.18)',
-        lift: '0 18px 40px -16px rgba(27, 79, 114, 0.28)',
-        glow: '0 0 0 0 rgba(240, 180, 41, 0.5)',
+        soft: '0 1px 2px rgba(16, 37, 96, 0.06), 0 8px 24px -12px rgba(16, 37, 96, 0.16)',
+        lift: '0 2px 4px rgba(16, 37, 96, 0.06), 0 24px 48px -20px rgba(16, 37, 96, 0.30)',
+        glow: '0 0 0 0 rgba(45, 212, 191, 0.5)',
       },
       keyframes: {
         'fade-up': {
@@ -29,9 +29,9 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'pulse-ring': {
-          '0%': { boxShadow: '0 0 0 0 rgba(240, 180, 41, 0.55)' },
-          '70%': { boxShadow: '0 0 0 14px rgba(240, 180, 41, 0)' },
-          '100%': { boxShadow: '0 0 0 0 rgba(240, 180, 41, 0)' },
+          '0%': { boxShadow: '0 0 0 0 rgba(45, 212, 191, 0.55)' },
+          '70%': { boxShadow: '0 0 0 14px rgba(45, 212, 191, 0)' },
+          '100%': { boxShadow: '0 0 0 0 rgba(45, 212, 191, 0)' },
         },
         'pulse-soft': {
           '0%, 100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.5)' },

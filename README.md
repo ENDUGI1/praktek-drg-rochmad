@@ -11,7 +11,7 @@ dan penyimpanan appointment ke Supabase.
 - **React Router DOM** — routing
 - **Lucide React** — icons
 - **Supabase** — penyimpanan data appointment
-- **Google Fonts** — DM Serif Display (heading) + Plus Jakarta Sans (body)
+- **Google Fonts** — Sora (heading) + Figtree (body)
 - Animasi: CSS + Intersection Observer (tanpa library berat)
 
 ## Menjalankan Secara Lokal

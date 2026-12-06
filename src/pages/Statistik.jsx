@@ -183,7 +183,7 @@ export default function Statistik() {
               <span className={`grid h-11 w-11 place-items-center rounded-xl ${tint}`}>
                 <Icon className="h-5 w-5" strokeWidth={1.9} />
               </span>
-              <div className="mt-4 font-serif text-3xl text-primary">
+              <div className="mt-4 font-display font-bold text-3xl text-primary">
                 {value.toLocaleString('id-ID')}
               </div>
               <div className="text-xs font-semibold uppercase tracking-wide text-muted">
@@ -236,7 +236,7 @@ export default function Statistik() {
                     <span className="font-semibold text-ink">{pathLabel(p.path)}</span>
                     <span className="text-xs text-muted">{p.path}</span>
                   </span>
-                  <span className="font-serif text-base text-primary">
+                  <span className="font-display font-semibold text-base text-primary">
                     {Number(p.views).toLocaleString('id-ID')}
                   </span>
                 </li>

@@ -14,15 +14,13 @@ export default function Kontak() {
   return (
     <>
       {/* Hero mini */}
-      <section className="relative overflow-hidden bg-primary pb-16 pt-32 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(240,180,41,0.18),transparent_45%)]" />
+      <section className="relative overflow-hidden border-b border-primary/[0.06] bg-gradient-to-b from-soft to-bg pb-14 pt-32">
+        <div className="bg-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         <div className="container-px relative">
           <Reveal className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent">
-              Kontak
-            </span>
-            <h1 className="mt-4 text-4xl text-white sm:text-5xl">Hubungi Kami</h1>
-            <p className="mt-4 max-w-xl text-white/85">
+            <span className="eyebrow">Kontak</span>
+            <h1 className="mt-4 text-4xl font-bold text-primary sm:text-5xl">Hubungi Kami</h1>
+            <p className="mt-4 max-w-xl text-muted">
               Kami siap membantu menjawab pertanyaan dan keluhan seputar kesehatan
               gigi Anda.
             </p>

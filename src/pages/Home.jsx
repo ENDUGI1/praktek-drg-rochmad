@@ -51,38 +51,31 @@ export default function Home() {
   return (
     <>
       {/* ============================ HERO ============================ */}
-      <section className="relative flex min-h-[100dvh] items-center overflow-hidden">
-        {/* Background foto + overlay gradien */}
-        <div className="absolute inset-0">
-          {/* TODO: Replace with actual photo (gambar contoh dari Unsplash) */}
-          <img
-            src="/images/hero-klinik.jpg"
-            alt="Suasana ruang praktek dokter gigi"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/85 to-secondary/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(240,180,41,0.18),transparent_45%)]" />
-        </div>
+      <section className="relative overflow-hidden bg-gradient-to-b from-soft via-soft/60 to-bg pb-16 pt-28 sm:pb-20 lg:pb-24 lg:pt-36">
+        <div className="bg-dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
-        <div className="container-px relative z-10 py-24 pt-28">
-          <div className="max-w-2xl">
+        <div className="container-px relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* Kiri: teks */}
+          <div>
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
-                <ShieldCheck className="h-4 w-4 text-accent" />
-                Terdaftar &amp; Berlisensi
+              <span className="inline-flex items-center gap-2 rounded-lg border border-secondary/15 bg-white px-3 py-1.5 text-sm font-medium text-primary shadow-soft">
+                <ShieldCheck className="h-4 w-4 text-secondary" />
+                Praktek dokter gigi terdaftar &amp; berlisensi
               </span>
             </Reveal>
 
             <Reveal delay={100}>
-              <h1 className="mt-6 text-4xl leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-                Senyum Sehat, Hidup Lebih Percaya Diri
+              <h1 className="mt-6 text-[2.5rem] font-bold leading-[1.1] text-primary sm:text-5xl lg:text-[3.6rem]">
+                Senyum Sehat, Hidup Lebih{' '}
+                <span className="mark-mint whitespace-nowrap">Percaya Diri</span>
               </h1>
             </Reveal>
 
             <Reveal delay={200}>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-                Praktek Dokter Gigi {INFO.dokter} · Buka Setiap Hari Kerja,
-                19.00 – 22.00 WITA di Samarinda.
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                Perawatan gigi untuk Anda dan keluarga bersama{' '}
+                <strong className="font-semibold text-ink">{INFO.dokter}</strong> di Ruko
+                Alaya Junction, Samarinda. Buka setiap malam, Senin – Sabtu.
               </p>
             </Reveal>
 
@@ -92,33 +85,73 @@ export default function Home() {
                   <CalendarCheck className="h-5 w-5" strokeWidth={2.2} />
                   Buat Janji Sekarang
                 </Link>
-                <a
-                  href="#layanan"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-base font-bold text-white backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20"
-                >
+                <a href="#layanan" className="btn-outline px-7 py-3.5 text-base">
                   Lihat Layanan
                   <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
             </Reveal>
+
+            <Reveal delay={380}>
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                {['Reservasi via WhatsApp', 'Buka 19.00 – 22.00 WITA', 'Ditangani langsung dokter'].map(
+                  (t) => (
+                    <li key={t} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-accent" strokeWidth={2.4} />
+                      {t}
+                    </li>
+                  )
+                )}
+              </ul>
+            </Reveal>
           </div>
+
+          {/* Kanan: komposisi foto */}
+          <Reveal delay={150} className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="absolute -right-6 -top-6 h-40 w-40 rounded-[2rem] bg-accent/25 blur-[2px]" />
+            <div className="absolute -bottom-6 -left-6 h-28 w-28 rounded-[1.5rem] border-2 border-dashed border-secondary/30" />
+
+            <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white shadow-lift">
+              <img
+                src="/images/hero-klinik.jpg"
+                alt="Ruang praktek dokter gigi drg. Rochmad di Samarinda"
+                className="aspect-[4/5] w-full object-cover sm:aspect-square lg:aspect-[1/1.05]"
+              />
+            </div>
+
+            {/* Kartu dokter melayang */}
+            <div className="absolute -left-4 bottom-8 flex items-center gap-3 rounded-2xl border border-primary/[0.06] bg-white/95 p-3 pr-5 shadow-lift backdrop-blur sm:-left-10">
+              <img
+                src="/images/dokter.jpg"
+                alt=""
+                className="h-12 w-12 rounded-xl object-cover object-top"
+              />
+              <div className="leading-tight">
+                <div className="font-display text-sm font-semibold text-primary">
+                  {INFO.dokterShort}, M.Kes
+                </div>
+                <div className="text-xs text-muted">Dokter Gigi</div>
+              </div>
+            </div>
+
+            {/* Chip jam buka */}
+            <div className="absolute -right-3 top-8 flex items-center gap-2 rounded-xl bg-primary px-3.5 py-2.5 text-white shadow-lift sm:-right-6">
+              <Clock className="h-4 w-4 text-accent" />
+              <span className="text-xs font-semibold">19.00 – 22.00 WITA</span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* ============================ TRUST BAR ============================ */}
-      <section className="relative z-10 -mt-16">
+      {/* ============================ TRUST STRIP ============================ */}
+      <section className="border-y border-primary/[0.08] bg-white">
         <div className="container-px">
-          <Reveal className="grid grid-cols-2 gap-3 rounded-3xl border border-primary/10 bg-white p-4 shadow-lift sm:gap-4 sm:p-6 lg:grid-cols-4">
+          <Reveal className="grid grid-cols-2 divide-primary/[0.08] lg:grid-cols-4 lg:divide-x">
             {trustItems.map(({ icon: Icon, title, sub }) => (
-              <div
-                key={title}
-                className="flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-soft/60"
-              >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-soft text-secondary">
-                  <Icon className="h-6 w-6" strokeWidth={1.8} />
-                </span>
+              <div key={title} className="flex items-center gap-4 px-2 py-6 lg:px-8">
+                <Icon className="h-7 w-7 shrink-0 text-secondary" strokeWidth={1.6} />
                 <div>
-                  <div className="font-serif text-base text-primary">{title}</div>
+                  <div className="font-display text-[15px] font-semibold text-primary">{title}</div>
                   <div className="text-xs text-muted">{sub}</div>
                 </div>
               </div>
@@ -132,8 +165,9 @@ export default function Home() {
         <div className="container-px grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 lg:order-1">
             <div className="relative">
-              <div className="absolute -left-4 -top-4 h-24 w-24 rounded-2xl bg-accent/20" />
-              <div className="relative overflow-hidden rounded-3xl shadow-lift">
+              <div className="bg-dots absolute -left-5 -top-5 h-32 w-32 rounded-2xl" />
+              <div className="absolute -bottom-4 -right-4 h-24 w-24 rounded-2xl bg-accent/30" />
+              <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white shadow-lift">
                 {/* TODO: Replace with actual photo (gambar contoh dari Unsplash) */}
                 <img
                   src="/images/dokter.jpg"
@@ -160,7 +194,7 @@ export default function Home() {
               {['drg.', 'M.Kes', 'Anggota PDGI'].map((b) => (
                 <span
                   key={b}
-                  className="rounded-full border border-primary/15 bg-soft px-4 py-1.5 text-sm font-bold text-primary"
+                  className="rounded-lg border border-secondary/15 bg-soft px-3.5 py-1.5 text-sm font-semibold text-primary"
                 >
                   {b}
                 </span>
@@ -237,30 +271,30 @@ export default function Home() {
       </section>
 
       {/* ============================ CARA RESERVASI ============================ */}
-      <section className="bg-primary py-20 text-white sm:py-28">
-        <div className="container-px">
+      <section className="relative overflow-hidden bg-soft/60 py-20 sm:py-28">
+        <div className="bg-dots pointer-events-none absolute inset-0 opacity-60" />
+        <div className="container-px relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent">
-              Cara Reservasi
-            </span>
-            <h2 className="mt-4 text-3xl text-white sm:text-4xl">
+            <span className="eyebrow">Cara Reservasi</span>
+            <h2 className="mt-4 text-3xl text-primary sm:text-4xl">
               Tiga Langkah Mudah Membuat Janji
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+            {/* Garis penghubung antar langkah (desktop) */}
+            <div className="absolute left-[16.6%] right-[16.6%] top-7 hidden border-t-2 border-dashed border-secondary/25 md:block" />
+
             {langkah.map(({ icon: Icon, title, desc }, i) => (
-              <Reveal key={title} delay={i * 100}>
-                <div className="relative h-full rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur transition-colors hover:bg-white/10">
-                  <span className="absolute right-5 top-5 font-serif text-4xl text-white/15">
+              <Reveal key={title} delay={i * 100} className="relative text-center">
+                <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-primary text-accent shadow-lift">
+                  <Icon className="h-6 w-6" strokeWidth={2} />
+                  <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-lg bg-accent font-display text-xs font-bold text-primary">
                     {i + 1}
                   </span>
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-primary">
-                    <Icon className="h-6 w-6" strokeWidth={2} />
-                  </span>
-                  <h3 className="mt-5 text-xl text-white">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/75">{desc}</p>
-                </div>
+                </span>
+                <h3 className="mt-6 text-lg text-primary">{title}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">{desc}</p>
               </Reveal>
             ))}
           </div>
@@ -351,8 +385,8 @@ export default function Home() {
 
       {/* ============================ CTA FINAL ============================ */}
       <section className="container-px pb-4">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary px-7 py-14 text-center text-white shadow-lift sm:px-12 sm:py-16">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(240,180,41,0.22),transparent_50%)]" />
+        <Reveal className="relative overflow-hidden rounded-[2rem] bg-primary px-7 py-14 text-center text-white shadow-lift sm:px-12 sm:py-16">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(45,212,191,0.28),transparent_45%),radial-gradient(circle_at_0%_100%,rgba(37,99,235,0.45),transparent_50%)]" />
           <div className="relative">
             <h2 className="mx-auto max-w-xl text-3xl text-white sm:text-4xl">
               Siap Konsultasikan Masalah Gigi Anda?
