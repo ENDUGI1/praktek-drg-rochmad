@@ -93,6 +93,11 @@ export default function PilihKeluhan() {
             </div>
           </div>
         </div>
+
+        <p className="mt-8 text-sm text-muted">
+          Ini gambaran awal, bukan diagnosis. Penyebab pastinya baru diketahui setelah
+          diperiksa dokter.
+        </p>
       </div>
     </section>
   )

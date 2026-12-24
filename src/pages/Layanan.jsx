@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, CalendarCheck } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
+import KartuTanya from '../components/KartuTanya.jsx'
 import FAQAccordion from '../components/FAQAccordion.jsx'
 import { services, faqs } from '../data/services.js'
 
@@ -32,6 +33,9 @@ export default function Layanan() {
                 <ServiceCard service={s} detailed />
               </Reveal>
             ))}
+            <Reveal delay={services.length * 70} className="lg:col-span-2">
+              <KartuTanya />
+            </Reveal>
           </div>
           <Reveal className="mt-8 text-center text-xs text-muted">
             Untuk informasi biaya perawatan, silakan tanyakan langsung via WhatsApp

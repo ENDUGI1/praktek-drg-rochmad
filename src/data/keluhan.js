@@ -1,7 +1,9 @@
 // ============================================================
 // "GIGI ANDA KENAPA?" — keluhan dalam bahasa pasien → layanan yang cocok
 // `layanan` harus sama persis dengan `name` di services.js.
-// TODO: minta drg. Rochmad memeriksa isi `penjelasan` dan `darurat`.
+// Isi dicocokkan dengan panduan NHS, Mayo Clinic, dan MouthHealthy (ADA), Des 2026:
+//   nhs.uk/symptoms/toothache, mouthhealthy.org (sensitive-teeth, plaque)
+// Belum diperiksa drg. Rochmad. Pakai kata "bisa"/"biasanya", jangan memastikan diagnosis.
 // ============================================================
 export const keluhan = [
   {
@@ -22,10 +24,10 @@ export const keluhan = [
     id: 'berdenyut',
     teks: 'Sakit berdenyut sampai susah tidur',
     penjelasan:
-      'Sering kali tanda masalah sudah sampai ke saraf gigi. Dokter akan memeriksa apakah gigi bisa diselamatkan dengan perawatan saluran akar.',
+      'Bisa jadi tanda masalahnya sudah sampai ke saraf gigi. Dokter akan memeriksa apakah gigi bisa diselamatkan dengan perawatan saluran akar.',
     layanan: 'Perawatan Saluran Akar',
     darurat:
-      'Kalau wajah ikut bengkak, demam, atau sulit menelan dan bernapas, langsung ke IGD terdekat.',
+      'Langsung ke IGD terdekat kalau wajah, sekitar mata, atau leher bengkak, disertai demam, atau sulit bernapas, menelan, atau berbicara.',
   },
   {
     id: 'karang',
@@ -40,6 +42,13 @@ export const keluhan = [
     penjelasan:
       'Dokter akan menilai dulu apakah gigi masih bisa dirawat. Kalau tidak, pencabutan dilakukan dengan bius lokal.',
     layanan: 'Cabut Gigi',
+  },
+  {
+    id: 'berantakan',
+    teks: 'Gigi berantakan, mau pasang behel',
+    penjelasan:
+      'Gigi yang berjejal lebih sulit dibersihkan. Dokter akan memeriksa dulu apakah behel cocok untuk Anda, lalu menjelaskan tahapannya.',
+    layanan: 'Behel / Kawat Gigi',
   },
   {
     id: 'bingung',

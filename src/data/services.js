@@ -46,7 +46,7 @@ export const services = [
     id: 4,
     icon: 'zap',
     slug: 'cabut-gigi',
-    // TODO: Replace with actual photo (gambar contoh dari Unsplash)
+    // Foto contoh dari Pexels (7800658)
     image: '/images/layanan-cabut.jpg',
     name: 'Cabut Gigi',
     desc: 'Pencabutan gigi dengan prosedur aman dan nyaman, diminimalkan rasa sakit.',
@@ -77,6 +77,18 @@ export const services = [
     descLong:
       'Sesi konsultasi untuk membahas keluhan gigi dan mulut Anda. Dokter akan memberikan saran perawatan terbaik sesuai kondisi.',
     price: 'Gratis', // TODO: Konfirmasi ke klien
+  },
+  {
+    id: 7,
+    icon: 'smile',
+    slug: 'behel',
+    // Foto contoh dari Pexels (19328507)
+    image: '/images/layanan-behel.jpg',
+    name: 'Behel / Kawat Gigi',
+    desc: 'Merapikan gigi yang berjejal, renggang, atau maju secara bertahap.',
+    descLong:
+      'Merapikan gigi yang berjejal, renggang, atau maju secara bertahap. Diawali pemeriksaan untuk memastikan behel cocok dengan kondisi gigi Anda, lalu kontrol rutin selama pemakaian.',
+    price: 'Hubungi Kami', // TODO: Konfirmasi harga
   },
 ]
 

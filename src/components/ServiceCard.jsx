@@ -6,6 +6,7 @@ import {
   Zap,
   Activity,
   MessageCircle,
+  Smile,
   ArrowRight,
 } from 'lucide-react'
 
@@ -17,6 +18,7 @@ const iconMap = {
   zap: Zap,
   activity: Activity,
   'message-circle': MessageCircle,
+  smile: Smile,
 }
 
 export default function ServiceCard({ service, detailed = false }) {

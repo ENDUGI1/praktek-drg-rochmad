@@ -5,7 +5,7 @@ import {
   Stethoscope,
   GraduationCap,
   CalendarDays,
-  MessageSquare,
+  Star,
   MapPin,
   Phone,
   Clock,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import Reveal from '../components/Reveal.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
+import KartuTanya from '../components/KartuTanya.jsx'
 import ScheduleTable from '../components/ScheduleTable.jsx'
 import PilihKeluhan from '../components/PilihKeluhan.jsx'
 import StatusPraktek from '../components/StatusPraktek.jsx'
@@ -24,10 +25,11 @@ import { services } from '../data/services.js'
 import { INFO, waLink } from '../lib/info.js'
 
 const trustItems = [
+  // Rating Google Maps per Desember 2026. Perbarui angkanya sesekali.
+  { icon: Star, title: '5,0 di Google', sub: 'Dari 26 ulasan pasien', href: INFO.mapsLink },
   { icon: Stethoscope, title: 'Berpengalaman', sub: 'Ditangani langsung oleh dokter gigi' },
   { icon: GraduationCap, title: 'M.Kes', sub: 'Magister Kesehatan' },
   { icon: CalendarDays, title: 'Buka 6 Hari', sub: 'Senin – Sabtu setiap minggu' },
-  { icon: MessageSquare, title: 'Reservasi Mudah', sub: 'Cukup via WhatsApp' },
 ]
 
 const langkah = [
@@ -102,15 +104,24 @@ export default function Home() {
       <section className="border-y border-primary/[0.08] bg-white">
         <div className="container-px">
           <Reveal className="grid grid-cols-2 divide-primary/[0.08] lg:grid-cols-4 lg:divide-x">
-            {trustItems.map(({ icon: Icon, title, sub }) => (
-              <div key={title} className="flex items-center gap-4 px-2 py-6 lg:px-8">
-                <Icon className="h-7 w-7 shrink-0 text-secondary" strokeWidth={1.6} />
-                <div>
-                  <div className="font-display text-[15px] font-semibold text-primary">{title}</div>
-                  <div className="text-xs text-muted">{sub}</div>
-                </div>
-              </div>
-            ))}
+            {trustItems.map(({ icon: Icon, title, sub, href }) => {
+              const Tag = href ? 'a' : 'div'
+              return (
+                <Tag
+                  key={title}
+                  {...(href && { href, target: '_blank', rel: 'noopener noreferrer' })}
+                  className={`flex items-center gap-4 px-2 py-6 lg:px-8 ${
+                    href ? 'transition-colors hover:bg-soft' : ''
+                  }`}
+                >
+                  <Icon className="h-7 w-7 shrink-0 text-secondary" strokeWidth={1.6} />
+                  <div>
+                    <div className="font-display text-[15px] font-semibold text-primary">{title}</div>
+                    <div className={`text-xs text-muted ${href ? 'underline underline-offset-2' : ''}`}>{sub}</div>
+                  </div>
+                </Tag>
+              )
+            })}
           </Reveal>
         </div>
       </section>
@@ -180,6 +191,9 @@ export default function Home() {
                 <ServiceCard service={s} />
               </Reveal>
             ))}
+            <Reveal delay={services.length * 70} className="lg:col-span-2">
+              <KartuTanya />
+            </Reveal>
           </div>
 
           <Reveal className="mt-10 text-center">
