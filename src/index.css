@@ -16,6 +16,8 @@
   --color-text: 15 23 42; /* #0F172A Teks utama                      */
   --color-text-light: 84 98 122; /* #54627A Teks sekunder              */
   --color-success: 22 163 74; /* #16A34A Hijau konfirmasi             */
+  --color-malam: 9 20 54; /* #091436 Langit malam — hero           */
+  --color-lampu: 255 204 128; /* #FFCC80 Cahaya lampu praktek       */
   --color-whatsapp: 37 211 102; /* #25D366                            */
 }
 
@@ -48,6 +50,15 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Fokus keyboard selalu terlihat */
+:focus-visible {
+  outline: 3px solid rgb(var(--color-secondary));
+  outline-offset: 3px;
+}
+.hero-malam :focus-visible {
+  outline-color: rgb(var(--color-lampu));
 }
 
 @layer components {
@@ -86,14 +97,6 @@
     @apply rounded-2xl border border-primary/[0.08] bg-white p-6 shadow-soft transition-all duration-300;
   }
 
-  /* Highlight stabilo mint di bawah kata penting */
-  .mark-mint {
-    background-image: linear-gradient(transparent 64%, rgb(var(--color-accent) / 0.45) 64%);
-    background-size: 100% 100%;
-    background-position: 0 0;
-    padding-right: 0.15em;
-  }
-
   /* Pola titik ala grid klinis */
   .bg-dots {
     background-image: radial-gradient(rgb(var(--color-secondary) / 0.14) 1px, transparent 1px);
@@ -116,4 +119,59 @@
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ============================================================
+   HERO MALAM — pintu praktek yang menyala
+   ============================================================ */
+.hero-malam {
+  background: linear-gradient(rgb(var(--color-malam)), rgb(var(--color-primary)));
+}
+.hero-lantai {
+  background: rgb(var(--color-malam));
+}
+.pintu {
+  position: relative;
+  overflow: hidden;
+  border: 8px solid #fff3de;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  animation: lampu-nyala 1.3s 0.25s linear both;
+}
+/* Pendar hangat di sekitar pintu */
+.pintu-pendar {
+  position: absolute;
+  inset: -18% -30% 0;
+  background: radial-gradient(closest-side, rgb(var(--color-lampu) / 0.38), transparent);
+  animation: cahaya-muncul 1.3s 0.25s linear both;
+}
+/* Cahaya yang jatuh ke lantai di depan pintu */
+.pintu-lantai {
+  position: absolute;
+  top: 100%;
+  left: -22%;
+  width: 144%;
+  clip-path: polygon(15.3% 0, 84.7% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgb(var(--color-lampu) / 0.75), rgb(var(--color-lampu) / 0.12));
+  animation: cahaya-muncul 1.3s 0.25s linear both;
+}
+/* Lampu berkedip sekali lalu menyala penuh (hanya saat halaman dibuka) */
+@keyframes lampu-nyala {
+  0%, 22% { filter: brightness(0.22); }
+  28%, 36% { filter: brightness(0.8); }
+  42%, 54% { filter: brightness(0.35); }
+  100% { filter: brightness(1); }
+}
+@keyframes cahaya-muncul {
+  0%, 22% { opacity: 0; }
+  28%, 36% { opacity: 0.6; }
+  42%, 54% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+.jawaban-masuk {
+  animation: jawaban-masuk 0.25s ease-out;
+}
+@keyframes jawaban-masuk {
+  from { opacity: 0; transform: translateX(-10px); }
 }

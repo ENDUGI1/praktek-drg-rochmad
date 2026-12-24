@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, useLocation, Link } from 'react-router-dom'
 import {
   Info,
   CalendarCheck,
@@ -23,7 +23,9 @@ const emptyForm = { nama: '', nomor: '', layanan: '', hari: '', catatan: '' }
 
 export default function Reservasi() {
   const [searchParams] = useSearchParams()
-  const [form, setForm] = useState(emptyForm)
+  const { state } = useLocation()
+  // Keluhan yang dipilih di Beranda langsung mengisi kolom catatan
+  const [form, setForm] = useState({ ...emptyForm, catatan: state?.keluhan ?? '' })
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [done, setDone] = useState(false)

@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
+import BarAksiMobile from './components/BarAksiMobile.jsx'
 import Home from './pages/Home.jsx'
 import Layanan from './pages/Layanan.jsx'
 import Reservasi from './pages/Reservasi.jsx'
@@ -13,7 +14,7 @@ import { trackPageview } from './lib/analytics.js'
 
 // Scroll ke atas saat pindah halaman, atau ke anchor saat ada hash
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (hash) {
@@ -24,7 +25,7 @@ function ScrollManager() {
       }
     }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   return null
 }
@@ -45,12 +46,16 @@ function PageviewTracker() {
 
 // Halaman /statistik tidak memakai Navbar/Footer/WhatsApp publik
 function PublicLayout({ children }) {
+  // Halaman reservasi sudah berisi form, jadi bar aksi tidak ditampilkan di sana
+  const adaBar = useLocation().pathname !== '/reservasi'
+
   return (
-    <div className="flex min-h-[100dvh] flex-col">
+    <div className={`flex min-h-[100dvh] flex-col ${adaBar ? 'pb-[72px] md:pb-0' : ''}`}>
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
       <WhatsAppButton />
+      {adaBar && <BarAksiMobile />}
     </div>
   )
 }

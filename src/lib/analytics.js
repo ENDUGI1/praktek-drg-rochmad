@@ -6,6 +6,7 @@ import { supabase, isSupabaseConfigured } from './supabase.js'
  * Halaman admin /statistik tidak ikut dihitung.
  */
 export async function trackPageview(path) {
+  if (import.meta.env.DEV) return // kunjungan saat development tidak dihitung
   if (!isSupabaseConfigured || !supabase) return
   if (!path || path.startsWith('/statistik')) return
   try {

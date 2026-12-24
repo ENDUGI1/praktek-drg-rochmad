@@ -1,8 +1,8 @@
 import { Clock, XCircle, CheckCircle2 } from 'lucide-react'
-import { HARI, getStatusHariIni } from '../lib/jadwal.js'
+import { HARI, useStatus } from '../lib/jadwal.js'
 
 export default function ScheduleTable() {
-  const { dayIdx } = getStatusHariIni()
+  const { dayIdx, libur } = useStatus()
 
   return (
     <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-soft">
@@ -29,7 +29,7 @@ export default function ScheduleTable() {
                   </span>
                 )}
               </span>
-              {h.buka ? (
+              {h.buka && !(today && libur) ? (
                 <span className="inline-flex items-center gap-1.5 font-semibold text-success">
                   <CheckCircle2 className="h-4 w-4" />
                   {h.jam}
@@ -37,7 +37,7 @@ export default function ScheduleTable() {
               ) : (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
                   <XCircle className="h-3.5 w-3.5" />
-                  Tutup
+                  {today && libur ? `Libur ${libur}` : 'Tutup'}
                 </span>
               )}
             </li>

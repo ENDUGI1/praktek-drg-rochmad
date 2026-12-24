@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, CalendarCheck, CircleDot } from 'lucide-react'
-import { getStatusHariIni } from '../lib/jadwal.js'
+import { Menu, X, CalendarCheck } from 'lucide-react'
+import { useStatus } from '../lib/jadwal.js'
 
 const navItems = [
   { to: '/', label: 'Beranda', end: true },
@@ -16,7 +16,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  const status = getStatusHariIni()
+  const status = useStatus()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -32,7 +32,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white transition-all duration-300 ${
         scrolled ? 'border-primary/10 shadow-soft' : 'border-primary/[0.06]'
       }`}
     >
@@ -59,12 +59,12 @@ export default function Navbar() {
           {navItems.map((item) => (
             <li key={item.label}>
               {item.hash ? (
-                <a
-                  href={item.to}
+                <Link
+                  to={item.to}
                   className="relative px-3.5 py-2 text-[15px] font-medium text-ink/65 transition-colors hover:text-secondary"
                 >
                   {item.label}
-                </a>
+                </Link>
               ) : (
                 <NavLink
                   to={item.to}
@@ -86,11 +86,9 @@ export default function Navbar() {
 
         {/* Kanan: status + CTA */}
         <div className="flex items-center gap-3">
-          {status.buka && (
-            <span className="hidden items-center gap-1.5 rounded-lg bg-success/10 px-3 py-1.5 text-xs font-semibold text-success xl:inline-flex">
-              <CircleDot className="h-3.5 w-3.5 animate-pulse" strokeWidth={2.5} />
-              Buka Hari Ini · 19.00–22.00
-            </span>
+          {/* Di Beranda status sudah tampil di hero */}
+          {location.pathname !== '/' && status.kondisi !== 'tutup' && (
+            <span className="hidden text-sm font-medium text-success xl:inline">{status.label}</span>
           )}
 
           <Link to="/reservasi" className="btn-accent hidden px-5 py-2.5 sm:inline-flex">
@@ -113,7 +111,7 @@ export default function Navbar() {
 
       {/* Menu mobile */}
       <div
-        className={`overflow-hidden border-t border-primary/10 bg-white backdrop-blur-md transition-[max-height,opacity] duration-300 lg:hidden ${
+        className={`overflow-hidden border-t border-primary/10 bg-white transition-[max-height,opacity] duration-300 lg:hidden ${
           open ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -121,13 +119,13 @@ export default function Navbar() {
           {navItems.map((item) =>
             item.hash ? (
               <li key={item.label}>
-                <a
-                  href={item.to}
+                <Link
+                  to={item.to}
                   onClick={() => setOpen(false)}
                   className="block rounded-xl px-4 py-3 text-sm font-semibold text-ink/80 hover:bg-soft hover:text-primary"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ) : (
               <li key={item.label}>

@@ -12,6 +12,7 @@ export default {
         ink: 'rgb(var(--color-text) / <alpha-value>)',
         muted: 'rgb(var(--color-text-light) / <alpha-value>)',
         success: 'rgb(var(--color-success) / <alpha-value>)',
+        lampu: 'rgb(var(--color-lampu) / <alpha-value>)',
         whatsapp: 'rgb(var(--color-whatsapp) / <alpha-value>)',
       },
       fontFamily: {
