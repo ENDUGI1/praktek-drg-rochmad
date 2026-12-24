@@ -122,51 +122,10 @@
 }
 
 /* ============================================================
-   HERO MALAM — pintu praktek yang menyala
+   HERO MALAM
    ============================================================ */
 .hero-malam {
   background: linear-gradient(rgb(var(--color-malam)), rgb(var(--color-primary)));
-}
-.hero-lantai {
-  background: rgb(var(--color-malam));
-}
-.pintu {
-  position: relative;
-  overflow: hidden;
-  border: 8px solid #fff3de;
-  border-bottom: 0;
-  border-radius: 10px 10px 0 0;
-  animation: lampu-nyala 1.3s 0.25s linear both;
-}
-/* Pendar hangat di sekitar pintu */
-.pintu-pendar {
-  position: absolute;
-  inset: -18% -30% 0;
-  background: radial-gradient(closest-side, rgb(var(--color-lampu) / 0.38), transparent);
-  animation: cahaya-muncul 1.3s 0.25s linear both;
-}
-/* Cahaya yang jatuh ke lantai di depan pintu */
-.pintu-lantai {
-  position: absolute;
-  top: 100%;
-  left: -22%;
-  width: 144%;
-  clip-path: polygon(15.3% 0, 84.7% 0, 100% 100%, 0 100%);
-  background: linear-gradient(rgb(var(--color-lampu) / 0.75), rgb(var(--color-lampu) / 0.12));
-  animation: cahaya-muncul 1.3s 0.25s linear both;
-}
-/* Lampu berkedip sekali lalu menyala penuh (hanya saat halaman dibuka) */
-@keyframes lampu-nyala {
-  0%, 22% { filter: brightness(0.22); }
-  28%, 36% { filter: brightness(0.8); }
-  42%, 54% { filter: brightness(0.35); }
-  100% { filter: brightness(1); }
-}
-@keyframes cahaya-muncul {
-  0%, 22% { opacity: 0; }
-  28%, 36% { opacity: 0.6; }
-  42%, 54% { opacity: 0.1; }
-  100% { opacity: 1; }
 }
 
 .jawaban-masuk {

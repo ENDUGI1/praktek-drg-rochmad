@@ -52,16 +52,13 @@ export default function Home() {
   return (
     <>
       {/* ============================ HERO ============================
-          Praktek hanya buka malam: foto ruang praktek tampil sebagai pintu
-          yang menyala di malam hari. */}
+          Teks di kiri, foto ruang praktek penuh sampai tepi kanan layar. */}
       <section className="hero-malam relative overflow-hidden pt-[72px] text-white">
-        <div className="hero-lantai absolute inset-x-0 bottom-0 h-16 lg:h-24" aria-hidden="true" />
-
-        <div className="container-px relative grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:pb-24 lg:pt-20">
-          <div className="lg:self-center lg:pb-10">
+        <div className="container-px flex pb-12 pt-12 sm:pt-16 lg:min-h-[min(calc(100svh-72px),760px)] lg:items-center lg:py-16">
+          <div className="lg:w-1/2 lg:pr-12">
             <StatusPraktek gelap className="text-[15px] sm:text-base" />
 
-            <h1 className="mt-5 max-w-[13ch] text-balance text-[2.6rem] font-bold leading-[1.08] text-white sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="mt-5 max-w-[13ch] text-balance text-[2.6rem] font-bold leading-[1.08] text-white sm:text-6xl lg:text-[3.4rem] xl:text-[4.1rem]">
               Pulang kerja, masih sempat ke dokter gigi.
             </h1>
 
@@ -86,22 +83,16 @@ export default function Home() {
               </a>
             </div>
           </div>
-
-          <div className="relative mx-auto w-[78%] max-w-[420px] self-end lg:w-full">
-            <div className="pintu-pendar" aria-hidden="true" />
-            <div className="pintu">
-              <img
-                src="/images/hero-klinik.jpg"
-                alt="Ruang praktek drg. Rochmad di malam hari dengan lampu menyala"
-                width="960"
-                height="1280"
-                fetchpriority="high"
-                className="aspect-[4/5] w-full object-cover object-[50%_35%]"
-              />
-            </div>
-            <div className="pintu-lantai h-16 lg:h-24" aria-hidden="true" />
-          </div>
         </div>
+
+        <img
+          src="/images/hero-klinik.jpg"
+          alt="Ruang praktek drg. Rochmad dengan kursi periksa dan peralatan gigi"
+          width="1086"
+          height="1448"
+          fetchpriority="high"
+          className="aspect-[5/4] w-full object-cover object-[50%_62%] lg:absolute lg:bottom-0 lg:right-0 lg:top-[72px] lg:aspect-auto lg:h-[calc(100%-72px)] lg:w-1/2"
+        />
       </section>
 
       {/* ============================ KELUHAN ============================ */}
