@@ -70,7 +70,7 @@ export const services = [
     id: 6,
     icon: 'message-circle',
     slug: 'konsultasi-gigi',
-    // TODO: Replace with actual photo (gambar contoh dari Unsplash)
+    // Gambar ilustrasi buatan AI (bukan foto dokter/pasien asli)
     image: '/images/layanan-konsultasi.jpg',
     name: 'Konsultasi Gigi',
     desc: 'Konsultasi masalah gigi dan mulut, dapatkan solusi terbaik dari dokter kami.',
